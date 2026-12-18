@@ -1,0 +1,21 @@
+{
+  "id": "./index.html",
+  "name": "Le jeu des anneaux",
+  "short_name": "Anneaux",
+  "description": "Jeu de stratégie pour deux ou contre l’ordinateur.",
+  "lang": "fr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f5ef",
+  "theme_color": "#244b3f",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

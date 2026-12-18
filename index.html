@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#26352e">
+    <meta name="description" content="Le jeu des anneaux, jouable hors ligne sur téléphone et ordinateur.">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css">
+    <title>Le jeu des anneaux</title>
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">JEU DE STRATÉGIE</p>
+          <h1>Le jeu des anneaux</h1>
+        </div>
+        <button id="install-button" class="install-button" type="button" hidden>Installer</button>
+      </header>
+
+      <section id="menu-screen" class="panel menu-screen" aria-labelledby="menu-title">
+        <h2 id="menu-title">Choisissez votre partie</h2>
+        <p>Un jeu tactique pour deux joueurs ou contre l’ordinateur.</p>
+        <div class="menu-actions">
+          <button class="primary-button" data-mode="two" type="button">Jouer à deux</button>
+          <button class="secondary-button" data-mode="computer" type="button">Contre l’ordinateur</button>
+        </div>
+      </section>
+
+      <section id="game-screen" class="game-screen" hidden>
+        <div class="game-toolbar">
+          <button id="menu-button" class="text-button" type="button">‹ Menu</button>
+          <button id="restart-button" class="text-button" type="button">Nouvelle partie</button>
+        </div>
+        <section class="panel game-panel">
+          <div class="status-area" aria-live="polite">
+            <p id="status" class="status">Au tour des noirs</p>
+            <p id="hint" class="hint">Choisissez de poser ou déplacer un pion.</p>
+          </div>
+          <div id="board" class="board" role="group" aria-label="Grille de jeu 4 par 4"></div>
+          <div class="controls" aria-label="Action du tour">
+            <button id="place-button" class="action-button active" type="button">＋ Poser</button>
+            <button id="move-button" class="action-button" type="button">↗ Déplacer</button>
+          </div>
+          <div class="remaining">
+            <div class="player-count"><span class="player-dot black-dot"></span><span>Noirs</span><strong id="black-count">4 pions · 16 anneaux</strong></div>
+            <div class="player-count"><span class="player-dot white-dot"></span><span>Blancs</span><strong id="white-count">4 pions · 16 anneaux</strong></div>
+          </div>
+        </section>
+        <p class="rules">Posez un pion sur une case libre, ou déplacez-en un d’une case dans n’importe quelle direction. L’anneau à l’arrivée remplace celui déjà posé. Alignez 4 anneaux pour gagner.</p>
+      </section>
+      <footer>Fonctionne hors ligne après le premier chargement.</footer>
+    </main>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
