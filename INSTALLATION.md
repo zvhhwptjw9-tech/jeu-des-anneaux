@@ -1,4 +1,4 @@
-# Le jeu des anneaux sur Android
+# Niebelung sur Android
 
 Cette version est une application web installable (PWA), et non un fichier APK. Elle reprend le jeu à deux ou contre l’ordinateur et peut fonctionner hors ligne après son premier chargement.
 

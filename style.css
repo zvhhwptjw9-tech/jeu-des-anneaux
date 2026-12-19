@@ -188,6 +188,7 @@ h2 { margin-bottom: 7px; font-size: 21px; }
 .player-dot { width: 10px; height: 10px; border: 1px solid #728078; border-radius: 50%; background: #202725; }
 .white-dot { background: #fff; }
 .rules { margin: 15px 2px 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.menu-screen .rules { margin: 18px 2px 0; }
 footer { margin-top: auto; padding-top: 25px; color: var(--muted); font-size: 11px; text-align: center; }
 
 @keyframes arrive {

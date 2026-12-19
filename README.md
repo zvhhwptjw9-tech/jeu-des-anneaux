@@ -1,4 +1,4 @@
-# Le jeu des anneaux
+# Niebelung
 
 Jeu de stratégie pour deux joueurs ou contre l’ordinateur, adapté aux téléphones Android et jouable hors ligne après son premier chargement.
 

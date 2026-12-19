@@ -1,7 +1,7 @@
 {
   "id": "./index.html",
-  "name": "Le jeu des anneaux",
-  "short_name": "Anneaux",
+  "name": "Niebelung",
+  "short_name": "Niebelung",
   "description": "Jeu de stratégie pour deux ou contre l’ordinateur.",
   "lang": "fr",
   "start_url": "./index.html",
