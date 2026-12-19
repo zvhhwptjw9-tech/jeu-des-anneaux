@@ -1,4 +1,4 @@
-const CACHE_NAME = "jeu-des-anneaux-v1";
+const CACHE_NAME = "jeu-des-anneaux-v2";
 const APP_FILES = [
   "./",
   "./index.html",
