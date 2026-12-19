@@ -1,4 +1,7 @@
 const SIZE = 4;
+const SEARCH_MAX_DEPTH_AFTER_ROOT = 2;
+const SEARCH_TIME_LIMIT_MS = 250;
+const SEARCH_TIMEOUT = Symbol("search-timeout");
 const PLAYER_NAMES = { black: "noirs", white: "blancs" };
 const boardElement = document.querySelector("#board");
 const statusElement = document.querySelector("#status");
@@ -149,14 +152,25 @@ function evaluate(game, computer) {
   return score;
 }
 
-function search(game, depth, computer, alpha, beta) {
+function orderActions(game, actions, computer, maximizing, deadline) {
+  const ordered = [];
+  for (const action of actions) {
+    if (performance.now() >= deadline) throw SEARCH_TIMEOUT;
+    const next = applyAction(game, action);
+    ordered.push({ action, next, score: evaluate(next, computer) });
+  }
+  return ordered.sort((a, b) => maximizing ? b.score - a.score : a.score - b.score);
+}
+
+function search(game, depth, computer, alpha, beta, deadline) {
+  if (performance.now() >= deadline) throw SEARCH_TIMEOUT;
   if (isFinished(game) || depth === 0) return evaluate(game, computer);
   const actions = getLegalActions(game);
   if (actions.length === 0) return evaluate(game, computer);
   const maximizing = game.player === computer;
   let best = maximizing ? -Infinity : Infinity;
-  for (const action of actions) {
-    const score = search(applyAction(game, action), depth - 1, computer, alpha, beta);
+  for (const { next } of orderActions(game, actions, computer, maximizing, deadline)) {
+    const score = search(next, depth - 1, computer, alpha, beta, deadline);
     best = maximizing ? Math.max(best, score) : Math.min(best, score);
     if (maximizing) alpha = Math.max(alpha, best);
     else beta = Math.min(beta, best);
@@ -166,17 +180,34 @@ function search(game, depth, computer, alpha, beta) {
 }
 
 function chooseComputerMove(game) {
-  const actions = getLegalActions(game);
-  let bestAction = actions[0];
-  let bestScore = -Infinity;
-  let alpha = -Infinity;
-  for (const action of actions) {
-    const score = search(applyAction(game, action), 1, game.player, alpha, Infinity);
-    if (score > bestScore) {
-      bestScore = score;
-      bestAction = action;
+  const legalActions = getLegalActions(game);
+  let bestAction = legalActions[0];
+  if (!bestAction) return null;
+
+  const deadline = performance.now() + SEARCH_TIME_LIMIT_MS;
+  try {
+    const actions = orderActions(game, legalActions, game.player, true, deadline);
+    for (let depth = 0; depth <= SEARCH_MAX_DEPTH_AFTER_ROOT; depth += 1) {
+      let iterationBestAction = bestAction;
+      let iterationBestScore = -Infinity;
+      let alpha = -Infinity;
+      for (const { action, next } of actions) {
+        const score = search(next, depth, game.player, alpha, Infinity, deadline);
+        if (score > iterationBestScore) {
+          iterationBestScore = score;
+          iterationBestAction = action;
+        }
+        alpha = Math.max(alpha, iterationBestScore);
+      }
+      bestAction = iterationBestAction;
+      actions.sort((a, b) => {
+        if (a.action === bestAction) return -1;
+        if (b.action === bestAction) return 1;
+        return b.score - a.score;
+      });
     }
-    alpha = Math.max(alpha, bestScore);
+  } catch (error) {
+    if (error !== SEARCH_TIMEOUT) throw error;
   }
   return bestAction;
 }
